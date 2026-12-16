@@ -1,0 +1,19 @@
+# Ambiente e dados locais
+.venv/
+.runtime/
+data/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Interface
+ui/node_modules/
+ui/dist/
+
+# Claude Code
+.claude/settings.local.json

@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tesseract3d-studio"
+version = "0.1.0"
+description = "Tesseract 3D Studio: gerador local de modelos 3D a partir de imagens, para impressão 3D e jogos."
+requires-python = ">=3.10,<3.13"
+authors = [{ name = "Emerson de Souza Gonçalves" }]
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "python-multipart>=0.0.9",
+  "pywebview>=5.0",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "trimesh>=4.4",
+  "fast-simplification>=0.1.7",
+  "pynanoinstantmeshes>=0.0.3",
+  "scikit-image>=0.22",
+  "networkx>=3.0",
+  "lxml>=5.0",
+  "pillow>=10.0",
+  "psutil>=5.9",
+  "huggingface_hub>=0.24",
+  "rembg[cpu]>=2.0.57",
+  "pypdfium2>=4.30",
+  "httpx>=0.27",
+  # assistente (Claude) e servidor MCP; o código usa mcp.server.mcpserver, da série 2.x
+  "anthropic>=2.21",
+  "mcp>=2.3,<3",
+]
+
+[project.optional-dependencies]
+# Bibliotecas dos motores de IA. O PyTorch é instalado à parte (scripts/setup.ps1),
+# direto do índice com CUDA.
+engines = [
+  "diffusers>=0.30,<0.40",  # 0.40+ exige huggingface-hub 1.x, que a transformers 4.x não aceita
+  "transformers>=4.48,<5",  # a 5.x renomeou as camadas do DINOv2 e o Hunyuan3D não carrega os pesos
+  "accelerate>=0.30",
+  "einops>=0.7",
+  "omegaconf>=2.3",
+  "safetensors>=0.4",
+  "pymeshlab>=2023.12",
+  "pygltflib>=1.16",
+  "xatlas>=0.0.9",
+  "opencv-python-headless>=4.8",
+  "tqdm>=4.66",
+]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+tesseract3d = "tesseract3d.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tesseract3d*"]
+
+[tool.setuptools.package-data]
+"tesseract3d" = ["**/*.yaml", "**/LICENSE*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

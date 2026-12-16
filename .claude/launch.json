@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tesseract3d",
+      "runtimeExecutable": ".venv/Scripts/tesseract3d.exe",
+      "runtimeArgs": ["serve", "--port", "8765"],
+      "port": 8765
+    },
+    {
+      "name": "ui-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "ui", "run", "dev"],
+      "port": 5173
+    }
+  ]
+}
