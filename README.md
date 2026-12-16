@@ -106,6 +106,8 @@ Motores que geram a forma:
 | TRELLIS texto | descrição | placa | sim | 4,5 GB | [MIT](https://huggingface.co/microsoft/TRELLIS-text-large) |
 | BLIP-3D texto | descrição | placa | sim | 26,5 GB | [CC BY-NC 4.0](https://huggingface.co/weikaih/BLIP-3D) (só uso não comercial) |
 | TripoSR | 1 imagem | placa, processador | sim, por vértice | 1,7 GB | [MIT](https://huggingface.co/stabilityai/TripoSR) |
+| MapAnything | 1 a 4 fotos reais | placa | sim, por vértice | 4,9 GB | [Apache 2.0](https://huggingface.co/facebook/map-anything-apache) |
+| InstantMesh | 1 imagem (desenha 6 vistas) | placa | sim, por vértice | 5,4 GB | [Apache 2.0](https://huggingface.co/TencentARC/InstantMesh) e [CC BY-NC 4.0](https://huggingface.co/sudo-ai/zero123plus-v1.2) (Zero123++, só uso não comercial) |
 
 Modelos de apoio:
 
@@ -118,9 +120,17 @@ Modelos de apoio:
   produtos com mais de 1 milhão de usuários por mês precisam de licença da Tencent.
 - O **BLIP-3D** (Salesforce) só pode ser usado para fins **não comerciais**, inclusive os modelos
   gerados com ele. A tela **Modelos** mostra esse aviso antes do download.
+- O **InstantMesh** usa o Zero123++ para desenhar as vistas, e os pesos dele só podem ser usados para fins
+  **não comerciais** (o código do InstantMesh é Apache 2.0). A tela **Modelos** também mostra esse aviso.
+- O **MapAnything** mede a forma nas fotos, sem inventar: o lado que nenhuma foto mostra fica aberto. Com
+  as quatro vistas, o programa diz ao modelo de que lado cada foto foi tirada; se as fotos não estiverem a
+  90° umas das outras, desligue **Usar o lado de cada foto** nas opções avançadas.
 - O código de terceiros que vem junto está em `tesseract3d/vendor`, cada pasta com a licença e o
-  commit de origem: TripoSR (`tsr`), TripoSG, Hunyuan3D-2.1 (`hy3dshape`), TRELLIS, TRELLIS.2 e
-  BLIP-3D. As partes que dependiam de extensões compiladas (CUDA/C++) foram trocadas por PyTorch.
+  commit de origem: TripoSR (`tsr`), TripoSG, Hunyuan3D-2.1 (`hy3dshape`), TRELLIS, TRELLIS.2,
+  BLIP-3D, MapAnything (com o UniCeption e o DINOv2) e InstantMesh (com o pipeline do Zero123++). As
+  partes que dependiam de extensões compiladas (CUDA/C++) foram trocadas por PyTorch. Os blocos do
+  cabeçote DPT do MapAnything vêm do DPT original da Intel (MIT), no lugar da versão do CroCo, que é
+  só para uso não comercial.
 - O fundo das imagens é removido com o [rembg](https://github.com/danielgatis/rembg) (MIT) e o modelo
   IS-Net de uso geral do projeto [DIS](https://github.com/xuebinqin/DIS) (Apache 2.0), baixado no
   primeiro uso.
@@ -133,6 +143,8 @@ Medido numa RTX 3060 de 12 GB (o carregamento só pesa na primeira geração dep
 | TRELLIS texto XL (25 + 25 passos) | 33 s | 40 s | 3,2 GB |
 | BLIP-3D texto (24 + 24 + 24 passos) | 10 s (cerca de 1 min a frio) | 70 s | 6,2 GB |
 | Hunyuan3D-Paint (textura 2048) | cerca de 100 s | cerca de 100 s | — |
+| MapAnything (4 fotos) | 25 s | 17 s | 7,4 GB |
+| InstantMesh (50 passos) | 17 s | 37 s | 7,2 GB |
 | Z-Image Turbo (imagem 1024, 9 passos) | 17 min na primeira vez (lê 31 GB do disco) | 32 s (80 s na primeira imagem) | 7,8 GB |
 
 ## Texturas

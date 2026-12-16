@@ -330,6 +330,96 @@ _register(EngineInfo(
     },
 ))
 
+_MAPANYTHING = "facebook/map-anything-apache"
+
+_register(EngineInfo(
+    id="mapanything",
+    name="MapAnything",
+    description="Fotos reais do mesmo objeto, de qualquer ângulo, viram a forma medida das fotos (não inventada). "
+                "O lado que nenhuma foto mostra sai liso; com fotos de todos os lados, a forma segue o objeto.",
+    input_modes=("single", "multi"),
+    views=("front", "left", "back", "right"),
+    devices=("gpu",),
+    outputs_color=True,
+    # estimativa (1,2 bilhão de parâmetros em bf16 mais a inferência); medir na placa
+    min_vram_gb=8.0,
+    license_name="Apache 2.0",
+    license_url="https://huggingface.co/facebook/map-anything-apache",
+    adapter="tesseract3d.engines.mapanything:MapAnythingEngine",
+    # o adaptador entrega a frente em +Z, a direita da foto em +X (a câmera da foto da frente)
+    frame="hunyuan",
+    downloads=(
+        ModelFile(_MAPANYTHING, "config.json", 5_776),
+        ModelFile(_MAPANYTHING, "model.safetensors", 4_914_062_480),
+    ),
+    params=(
+        ParamSpec("detail", "Detalhe da superfície", "int", 9, 6, 11, 1,
+                  help="Profundidade da reconstrução: mais alto segue detalhes menores e leva mais tempo."),
+        ParamSpec("known_sides", "Usar o lado de cada foto", "bool", True, advanced=True,
+                  help="Diz ao modelo que as fotos são frente, esquerda, costas e direita (90° entre elas). "
+                       "Desligue se as fotos foram tiradas em ângulos diferentes desses."),
+    ),
+    quality={
+        "draft": {"detail": 7},
+        "standard": {"detail": 9},
+        "high": {"detail": 10},
+    },
+))
+
+_INSTANTMESH = "TencentARC/InstantMesh"
+_ZERO123 = "sudo-ai/zero123plus-v1.2"
+
+_register(EngineInfo(
+    id="instantmesh",
+    name="InstantMesh",
+    description="De uma foto, desenha 6 vistas do objeto em volta dele (Zero123++) e junta as 6 numa malha "
+                "com cor. Bom para objetos com detalhes dos lados.",
+    input_modes=("single",),
+    devices=("gpu",),
+    outputs_color=True,
+    # medido na RTX 3060: 5,4 GB nas vistas e 6,1 GB na malha (a consulta da forma foi fatiada)
+    min_vram_gb=8.0,
+    license_name="Apache 2.0 (código) e CC BY-NC 4.0 (Zero123++)",
+    license_url="https://huggingface.co/TencentARC/InstantMesh",
+    license_note=(
+        "Os pesos do Zero123++, que desenha as vistas, só podem ser usados para fins não comerciais (a UNet do "
+        "InstantMesh é derivada deles). Confira a licença antes de usar os modelos gerados num trabalho pago."
+    ),
+    adapter="tesseract3d.engines.instantmesh:InstantMeshEngine",
+    frame="hunyuan",
+    downloads=(
+        ModelFile(_INSTANTMESH, "instant_mesh_large.ckpt", 1_514_818_077),
+        ModelFile(_INSTANTMESH, "diffusion_pytorch_model.bin", 1_732_056_502),
+        *(ModelFile(_ZERO123, name, size) for name, size in (
+            ("model_index.json", 2_630),
+            ("feature_extractor_clip/preprocessor_config.json", 466),
+            ("feature_extractor_vae/preprocessor_config.json", 369),
+            ("scheduler/scheduler_config.json", 391),
+            ("text_encoder/config.json", 708),
+            ("text_encoder/model.safetensors", 680_820_392),
+            ("tokenizer/merges.txt", 524_619),
+            ("tokenizer/special_tokens_map.json", 460),
+            ("tokenizer/tokenizer_config.json", 855),
+            ("tokenizer/vocab.json", 1_059_962),
+            ("unet/config.json", 1_964),
+            ("vae/config.json", 745),
+            ("vae/diffusion_pytorch_model.safetensors", 167_335_342),
+            ("vision_encoder/config.json", 672),
+            ("vision_encoder/model.safetensors", 1_264_217_240),
+        )),
+    ),
+    params=(
+        ParamSpec("steps", "Passos", "int", 75, 20, 100, 1,
+                  help="Passos do desenho das 6 vistas: mais passos dão vistas mais limpas e levam mais tempo."),
+        _SEED,
+    ),
+    quality={
+        "draft": {"steps": 30},
+        "standard": {"steps": 50},
+        "high": {"steps": 75},
+    },
+))
+
 # TRELLIS de texto: só os dois fluxos mudam; os decodificadores são os do TRELLIS de imagem (o
 # pipeline.json deles aponta para os mesmos arquivos) e o texto é lido pelo CLIP ViT-L/14.
 _TRELLIS_TEXT_XL = "microsoft/TRELLIS-text-xlarge"

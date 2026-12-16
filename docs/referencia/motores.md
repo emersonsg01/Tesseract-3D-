@@ -13,6 +13,8 @@ Lista tirada do catálogo do programa (`tesseract3d/engines/catalog.py`). Os mod
 | `hunyuan3d-21` | Hunyuan3D-2.1 | Forma 3D | 1 imagem | placa de vídeo, placa + RAM | não | 10 GB | 7,4 GB | [Tencent Hunyuan 3D 2.1 Community License](https://huggingface.co/tencent/Hunyuan3D-2.1/blob/main/LICENSE) |
 | `triposg` | TripoSG | Forma 3D | 1 imagem | placa de vídeo | não | 8 GB | 7,9 GB | [MIT](https://huggingface.co/VAST-AI/TripoSG) |
 | `trellis` | TRELLIS | Forma 3D | 1 imagem, várias vistas | placa de vídeo | sim | 8 GB | 4,1 GB | [MIT](https://huggingface.co/microsoft/TRELLIS-image-large) |
+| `mapanything` | MapAnything | Forma 3D | 1 imagem, várias vistas | placa de vídeo | sim | 8 GB | 4,9 GB | [Apache 2.0](https://huggingface.co/facebook/map-anything-apache) |
+| `instantmesh` | InstantMesh | Forma 3D | 1 imagem | placa de vídeo | sim | 8 GB | 5,4 GB | [Apache 2.0 (código) e CC BY-NC 4.0 (Zero123++)](https://huggingface.co/TencentARC/InstantMesh) |
 | `trellis-text-xl` | TRELLIS texto XL | Forma 3D | descrição | placa de vídeo | sim | 8 GB | 6,3 GB | [MIT](https://huggingface.co/microsoft/TRELLIS-text-xlarge) |
 | `trellis-text-large` | TRELLIS texto | Forma 3D | descrição | placa de vídeo | sim | 8 GB | 4,5 GB | [MIT](https://huggingface.co/microsoft/TRELLIS-text-large) |
 | `blip3d-text` | BLIP-3D texto | Forma 3D | descrição | placa de vídeo | sim | 8 GB | 26,5 GB | [CC BY-NC 4.0](https://huggingface.co/weikaih/BLIP-3D) |
@@ -96,6 +98,26 @@ Forma e cor a partir de uma ou de várias fotos do mesmo objeto (frente, lados, 
 | Parâmetro | Nome na tela | Tipo | Padrão | Mín. | Máx. | Opções | Ajuda |
 |---|---|---|---|---|---|---|---|
 | `steps` | Passos | int | 12 | 4 | 50 |  | Mais passos dão mais detalhe e levam mais tempo. |
+| `seed` | Semente | int | -1 | -1 | 2147483647 |  | Mesmo número = mesmo resultado. -1 sorteia uma nova a cada geração. |
+
+## MapAnything (`mapanything`)
+
+Fotos reais do mesmo objeto, de qualquer ângulo, viram a forma medida das fotos (não inventada). O lado que nenhuma foto mostra sai liso; com fotos de todos os lados, a forma segue o objeto.
+
+| Parâmetro | Nome na tela | Tipo | Padrão | Mín. | Máx. | Opções | Ajuda |
+|---|---|---|---|---|---|---|---|
+| `detail` | Detalhe da superfície | int | 9 | 6 | 11 |  | Profundidade da reconstrução: mais alto segue detalhes menores e leva mais tempo. |
+| `known_sides` | Usar o lado de cada foto | bool | True |  |  |  | Diz ao modelo que as fotos são frente, esquerda, costas e direita (90° entre elas). Desligue se as fotos foram tiradas em ângulos diferentes desses. |
+
+## InstantMesh (`instantmesh`)
+
+De uma foto, desenha 6 vistas do objeto em volta dele (Zero123++) e junta as 6 numa malha com cor. Bom para objetos com detalhes dos lados.
+
+**Licença:** Os pesos do Zero123++, que desenha as vistas, só podem ser usados para fins não comerciais (a UNet do InstantMesh é derivada deles). Confira a licença antes de usar os modelos gerados num trabalho pago.
+
+| Parâmetro | Nome na tela | Tipo | Padrão | Mín. | Máx. | Opções | Ajuda |
+|---|---|---|---|---|---|---|---|
+| `steps` | Passos | int | 75 | 20 | 100 |  | Passos do desenho das 6 vistas: mais passos dão vistas mais limpas e levam mais tempo. |
 | `seed` | Semente | int | -1 | -1 | 2147483647 |  | Mesmo número = mesmo resultado. -1 sorteia uma nova a cada geração. |
 
 ## TRELLIS texto XL (`trellis-text-xl`)
